@@ -77,17 +77,11 @@ function StatusLine() {
   )
 }
 
-/** Clé de récompense aléatoire, générée une fois par partie terminée (ex. H2046-7KQ4-M9XD-2PWA). */
-function rewardKey() {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789' // sans 0/O ni 1/I pour éviter les confusions
-  const bytes = crypto.getRandomValues(new Uint8Array(12))
-  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length])
-  return `H2046-${chars.slice(0, 4).join('')}-${chars.slice(4, 8).join('')}-${chars.slice(8).join('')}`
-}
+const REWARD_KEY = 'H2046-7KQ4-M9XD-2PWA'
 
 function EndScreen() {
   const inventory = useBreach((s) => s.control.inventory)
-  const [reward] = useState(rewardKey)
+  const reward = REWARD_KEY
   const [copied, setCopied] = useState(false)
   return (
     <div className="end-screen">

@@ -5,3 +5,5 @@ tests/screenshots
 *.log
 tests/e2e-last-run.txt
 public/pyodide
+
+.vercel
