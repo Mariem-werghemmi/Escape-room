@@ -1,0 +1,105 @@
+/* Réplique Wireshark en mode clair de la charte (pierre / encre), densité d'un vrai outil d'analyse. */
+.ws {
+  --ws-bg: #ffffff;
+  --ws-ink: #1b1b1a;
+  --ws-muted: #55554f;
+  --ws-line: #d9d8d2;
+  --ws-stone: #f7f6f2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--ws-bg);
+  color: var(--ws-ink);
+  border: 2px solid var(--ws-line);
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 12px;
+}
+.ws button { font: inherit; color: inherit; }
+.ws-title { padding: 3px 10px; background: var(--ws-stone); border-bottom: 1px solid var(--ws-line); font-size: 11px; color: var(--ws-muted); text-align: center; }
+.ws-menubar { display: flex; gap: 2px; padding: 2px 6px; border-bottom: 1px solid var(--ws-line); }
+.ws-menu { position: relative; }
+.ws-menu > button { background: none; border: 0; padding: 3px 8px; border-radius: 6px; cursor: pointer; }
+.ws-menu > button:hover, .ws-menu > button.is-open { background: var(--ws-stone); }
+.ws-dropdown { position: absolute; top: 100%; left: 0; z-index: 30; min-width: 250px; display: flex; flex-direction: column; background: var(--ws-bg); border: 2px solid var(--ws-line); border-radius: 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12); padding: 4px; }
+.ws-dropdown button, .ws-ctx button { text-align: left; background: none; border: 0; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+.ws-dropdown button:hover:not(:disabled), .ws-ctx button:hover:not(:disabled) { background: var(--ws-stone); }
+.ws-dropdown button:disabled, .ws-ctx button:disabled { color: #b5b4ac; cursor: default; }
+.ws-toolbar { display: flex; gap: 4px; padding: 3px 6px; border-bottom: 1px solid var(--ws-line); }
+.ws-toolbar button { background: var(--ws-stone); border: 1px solid var(--ws-line); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+.ws-toolbar button:disabled { opacity: 0.45; cursor: default; }
+.ws-filter { display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-bottom: 1px solid var(--ws-line); }
+.ws-filter-label { color: var(--ws-muted); font-weight: 600; }
+.ws-filter-box { position: relative; flex: 1; }
+.ws-filter-box input { width: 100%; height: 26px; padding: 2px 8px; border: 2px solid var(--ws-line); border-radius: 6px; font-family: var(--font-code); font-size: 12px; outline: none; }
+.ws-filter-box input.is-ok { background: #e4f3ef; border-color: #1f7a6b; }
+.ws-filter-box input.is-bad { background: #f8e8eb; border-color: #c81e1e; }
+.ws-suggest { position: absolute; top: 100%; left: 0; z-index: 25; display: flex; flex-direction: column; background: var(--ws-bg); border: 2px solid var(--ws-line); border-radius: 6px; min-width: 260px; }
+.ws-suggest button { text-align: left; border: 0; background: none; padding: 3px 8px; font-family: var(--font-code); cursor: pointer; }
+.ws-suggest button:hover { background: var(--ws-stone); }
+.ws-clear, .ws-apply { width: 26px; height: 26px; border: 2px solid var(--ws-line); border-radius: 6px; background: var(--ws-stone); cursor: pointer; }
+.ws-apply:disabled { opacity: 0.4; }
+.ws-filter-err { padding: 2px 10px; color: #9b1515; background: #f8e8eb; border-bottom: 1px solid var(--ws-line); }
+.ws-find { display: flex; gap: 6px; align-items: center; padding: 4px 6px; background: var(--ws-stone); border-bottom: 1px solid var(--ws-line); }
+.ws-find input { width: 260px; height: 24px; border: 2px solid var(--ws-line); border-radius: 6px; padding: 0 6px; font-family: var(--font-code); }
+.ws-find select, .ws-bytes-opts select { height: 24px; border: 2px solid var(--ws-line); border-radius: 6px; background: var(--ws-bg); }
+.ws-find button { height: 24px; border: 1px solid var(--ws-line); border-radius: 6px; background: var(--ws-bg); cursor: pointer; }
+.ws-find-status { color: var(--ws-muted); }
+
+.ws-panes { flex: 1; min-height: 0; display: grid; grid-template-rows: auto 46% 1fr 26%; }
+.ws-list-head, .ws-row { display: grid; grid-template-columns: 56px 92px 120px 120px 76px 64px 1fr; }
+.ws-list-head { border-bottom: 1px solid var(--ws-line); background: var(--ws-stone); }
+.ws-list-head button { text-align: left; border: 0; border-right: 1px solid var(--ws-line); background: none; padding: 3px 6px; font-weight: 600; cursor: pointer; }
+.ws-list { overflow: auto; outline: none; border-bottom: 3px solid var(--ws-line); }
+.ws-row { position: absolute; left: 0; right: 0; height: 20px; line-height: 20px; cursor: default; white-space: nowrap; }
+.ws-row > span { padding: 0 6px; overflow: hidden; text-overflow: ellipsis; }
+/* Règles de couleur à la Wireshark, transposées dans les fonds de la charte */
+.ws-row.col-tcp, .ws-row.col-tls { background: #f1ebe0; }
+.ws-row.col-tcp-flag { background: #e3e2dc; }
+.ws-row.col-tcp-rst { background: #1b1b1a; color: #f26b6b; }
+.ws-row.col-udp, .ws-row.col-dns { background: #e8f0f7; }
+.ws-row.col-http { background: #e4f3ef; }
+.ws-row.col-arp { background: #f8eed9; }
+.ws-row.col-icmp { background: #f8e8eb; }
+.ws-row.is-sel { background: #2f5d8c !important; color: #ffffff !important; }
+.ws-details { overflow: auto; border-bottom: 3px solid var(--ws-line); padding: 2px 0; font-family: var(--font-code); font-size: 12px; }
+.ws-node { white-space: nowrap; cursor: default; line-height: 19px; }
+.ws-node:hover { background: var(--ws-stone); }
+.ws-node.is-sel { background: #2f5d8c; color: #fff; }
+.ws-twisty { display: inline-block; width: 14px; color: var(--ws-muted); cursor: pointer; }
+.ws-node.is-sel .ws-twisty { color: #fff; }
+.ws-empty { color: var(--ws-muted); padding: 8px; }
+.ws-bytes { overflow: auto; padding: 4px 8px; font-family: var(--font-code); font-size: 12px; }
+.ws-hexrow { display: flex; gap: 14px; line-height: 18px; white-space: pre; }
+.ws-off { color: var(--ws-muted); }
+.ws-hex span { padding: 0 2px; cursor: pointer; }
+.ws-hex span.is-hl, .ws-ascii span.is-hl { background: #2f5d8c; color: #fff; }
+.ws-status { display: flex; gap: 18px; align-items: center; padding: 3px 10px; border-top: 1px solid var(--ws-line); background: var(--ws-stone); color: var(--ws-muted); font-size: 11px; }
+.ws-dot { width: 9px; height: 9px; border-radius: 50%; background: #1f7a6b; }
+
+.ws-ctx { position: absolute; z-index: 40; display: flex; flex-direction: column; min-width: 280px; background: var(--ws-bg); border: 2px solid var(--ws-line); border-radius: 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12); padding: 4px; }
+.ws-dialog { position: absolute; z-index: 50; inset: 8% 10%; display: flex; flex-direction: column; background: var(--ws-bg); border: 2px solid var(--ws-ink); border-radius: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12); overflow: hidden; }
+.ws-dialog header { padding: 8px 12px; font-weight: 600; border-bottom: 1px solid var(--ws-line); background: var(--ws-stone); }
+.ws-dialog footer { display: flex; gap: 8px; justify-content: flex-end; align-items: center; padding: 8px 12px; border-top: 1px solid var(--ws-line); }
+.ws-dialog footer button { min-height: 28px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--ws-line); background: var(--ws-stone); cursor: pointer; }
+.ws-dialog footer button:disabled { opacity: 0.45; }
+.ws-follow { flex: 1; overflow: auto; padding: 8px 12px; font-family: var(--font-code); font-size: 12px; }
+.ws-follow pre { margin: 0; white-space: pre-wrap; word-break: break-all; }
+.ws-follow .is-client { color: #9b1515; background: #f8e8eb; }
+.ws-follow .is-server { color: #2f5d8c; background: #e8f0f7; }
+.ws-legend { margin-right: auto; color: var(--ws-muted); }
+.ws-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle; }
+.ws-legend i.is-client { background: #9b1515; }
+.ws-legend i.is-server { background: #2f5d8c; }
+.ws-bytes-opts { display: flex; gap: 16px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--ws-line); }
+.ws-bytes-opts label { display: flex; gap: 6px; align-items: center; }
+.ws-bytes-out { flex: 1; margin: 0; overflow: auto; padding: 10px 12px; font-family: var(--font-code); font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+.ws-table-wrap { flex: 1; overflow: auto; }
+.ws-table { width: 100%; border-collapse: collapse; font-family: var(--font-code); font-size: 12px; }
+.ws-table th { position: sticky; top: 0; background: var(--ws-stone); text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--ws-line); }
+.ws-table td { padding: 3px 8px; border-bottom: 1px solid #efeee9; }
+.ws-table tr.is-sel td { background: #2f5d8c; color: #fff; }
+.ws-table tbody tr { cursor: default; }

@@ -1,0 +1,4 @@
+.loading-screen { height: 100%; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #141413; color: #f1f0ea; }
+.loading-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #3a3a37; border-top-color: #f0a04b; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading-ring { animation: none; } }

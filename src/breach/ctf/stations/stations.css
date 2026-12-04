@@ -1,0 +1,2 @@
+.station-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: 100%; min-height: 0; }
+.station-loading { color: #b5b4ac; padding: 16px; }

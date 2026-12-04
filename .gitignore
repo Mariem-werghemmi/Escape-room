@@ -1,0 +1,7 @@
+node_modules
+dist
+tests/screenshots
+.env
+*.log
+tests/e2e-last-run.txt
+public/pyodide
